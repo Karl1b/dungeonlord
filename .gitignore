@@ -1,0 +1,39 @@
+# dist/ bleibt absichtlich versioniert: deploy.sh lädt es ohne Neubau hoch.
+
+# Rust
+target/
+*.profraw
+
+# Node, Python
+node_modules/
+npm-debug.log*
+__pycache__/
+*.py[cod]
+.venv/
+
+# Liefer-ZIPs aus packen.sh
+*.zip
+
+# Zugangsdaten
+/deploy
+deploy.sh
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs, temporäre Dateien
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Editor, System
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

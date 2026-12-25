@@ -1,0 +1,195 @@
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+:root { --iron: #171317; --edge: #57483d; --edge2: #2b2325; --text: #d9cfbd; --dim: #a4988a; --gold: #e6b04a; --blood: #b8392a; --teal: #4fc4c0 }
+body { background: #000; color: var(--text); font: 15px/1.4 system-ui, "Segoe UI", sans-serif; overflow: hidden; height: 100vh; user-select: none }
+#bild, #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block }
+#notbild { position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%); z-index: 6; max-width: min(560px, 90vw); padding: 10px 14px; background: var(--iron); box-shadow: inset 0 0 0 1px var(--edge); display: flex; gap: 12px; align-items: center; font-size: 14px; pointer-events: none } #notbild[hidden] { display: none } #notbild button { pointer-events: auto; white-space: nowrap }
+#hud { position: fixed; inset: 0; pointer-events: none }
+#hud > *, #tipp { pointer-events: auto }
+h1, h2, h3 { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 600; color: #efe3c8 }
+.icon { image-rendering: pixelated; display: block; flex: none }
+b, .z { font-variant-numeric: tabular-nums }
+kbd { font: 11px ui-monospace, Consolas, monospace; color: #cbb58c }
+
+/* Eisenplatten: Stufenkante statt runder Ecken */
+#oben, #leiste, #rechts, #schritte, #lord, #tipp, #akte, #griff, dialog { background: var(--iron); box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 0 3px var(--iron), inset 0 0 0 4px var(--edge2) }
+
+#oben { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 6px 20px; min-height: 46px; padding: 7px 12px; pointer-events: auto }
+#oben > div { display: flex; align-items: center; gap: 8px; white-space: nowrap }
+#oben .weit { flex: 1; justify-content: center; min-width: 0 }
+.leiste { position: relative; width: min(300px, 24vw); height: 16px; background: #2a1715; box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--edge) }
+.leiste i { position: absolute; inset: 0 auto 0 0; background: var(--blood) }
+.leiste span { position: absolute; inset: 0; text-align: center; font: 600 11px/16px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 1px #000 }
+.not .leiste { animation: not .5s steps(2) infinite }
+@keyframes not { 50% { box-shadow: 0 0 0 1px #000, 0 0 0 3px #ff6a3a } }
+
+button, select, input { font: inherit; color: #efe3c8; background: #2a2226; border: 1px solid var(--edge); padding: 6px 12px }
+button { cursor: pointer }
+button:hover:not(:disabled) { background: #3b2d31 }
+button:active:not(:disabled) { background: #1c1619 }
+button:disabled { color: #7b7069; cursor: default }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px }
+button[aria-pressed=true] { background: #6b1b14; border-color: #d0583c }
+#oben button { padding: 3px 9px; font-size: 14px }
+
+#leiste { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 5px; padding: 9px }
+#lord .zauber { display: flex; justify-content: space-between; gap: 14px; font-size: 13px; color: #8a7f73 } #lord .geht { color: var(--text) }
+#leiste button { position: relative; width: 52px; height: 58px; padding: 5px 0 0; display: grid; justify-items: center; align-content: start; gap: 1px }
+#leiste button small { font-size: 12px; line-height: 1.2; color: var(--gold); font-variant-numeric: tabular-nums }
+#leiste button kbd { position: absolute; right: 3px; bottom: 1px }
+#leiste button .zahl { position: absolute; left: 2px; top: 2px; min-width: 15px; padding: 0 3px; font: 700 11px/15px system-ui, sans-serif; text-align: center; color: #1a1210; background: var(--gold); border-radius: 8px } #leiste button .zahl[hidden] { display: none }
+#leiste button.teuer small { color: #d0654e }
+#leiste button.gesperrt { opacity: .42; filter: grayscale(1) }
+#leiste hr { border: 0; width: 1px; background: var(--edge); margin: 0 3px }
+
+#rechts { position: absolute; right: 10px; top: var(--kopf, 56px); width: 248px; padding: 10px; display: grid; gap: 8px }
+#dreh:not([hidden]) { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; margin: 5px 0 }
+#dreh button { padding: 2px 6px; font-size: 12px }
+#warnung { font-weight: 600 }
+#warnung.nah { color: #ff8a5c }
+#truppe { display: grid; gap: 3px; font-size: 13px; color: var(--dim) }
+#truppe b { color: var(--text); font-weight: 600 }
+#truppe .schlecht { color: #ff8a5c }
+
+#ruf { display: grid; gap: 5px; font-size: 13px } #ruf .leiste { width: 100%; height: 14px } #ruf .leiste span { line-height: 14px } #ruf .leiste i { background: #7a4aa0 } #ruf small { color: var(--dim) }
+#zellen { display: grid; max-height: min(300px, 38vh); overflow-y: auto; gap: 5px; font-size: 13px } #zellen div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px } #zellen div span { grid-column: 1 / -1; color: var(--dim) } #zellen button { padding: 2px 4px; font-size: 13px }
+#zellen:empty, #truppe:empty { display: none }
+#schritte { position: absolute; left: 10px; top: var(--kopf, 56px); width: 268px; padding: 12px 14px }
+#schritte h3 { font-size: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px }
+#schritte h3 button { padding: 0 8px; font: 14px/22px system-ui }
+#schritte li { font-size: 14px; margin: 3px 0 3px 18px }
+#schritte ol { padding: 0 }
+#schritte li.gut { color: #7d7468; text-decoration: line-through }
+
+#schritte li p { color: var(--dim); font-size: 13px; margin: 2px 0 4px } #schritte li p button { display: block; margin-top: 5px; padding: 2px 12px; font-size: 13px }
+#leiste .tippen { animation: tippen 1.4s ease-in-out infinite }
+@keyframes tippen { 50% { box-shadow: 0 0 0 2px var(--gold), 0 0 14px #e6b04a88 } }
+#oben [role=button] { cursor: pointer } #oben .kann .leiste { box-shadow: 0 0 0 1px #000, 0 0 0 3px var(--gold) }
+#meldungen { position: absolute; left: 14px; bottom: 100px; width: min(400px, 32vw); padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; pointer-events: none }
+#meldungen li { font-size: 14px; text-shadow: 0 1px 2px #000, 0 0 5px #000, 0 0 5px #000; transition: opacity 1s }
+#meldungen li.ort { pointer-events: auto; width: fit-content; padding: 0 6px 0 0; cursor: context-menu } #meldungen li.ort:hover { color: var(--gold); text-decoration: underline dotted }
+.ego #meldungen li.ort { pointer-events: none }
+#meldungen li.schlimm { color: #ff9a6e; font-weight: 600 }
+#meldungen li.alt { opacity: 0 }
+
+#hilfe { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; font-size: 14px; text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 6px #000; pointer-events: none !important; padding: 0 34vw }
+#tipp { position: fixed; z-index: 3; max-width: 270px; padding: 9px 12px; font-size: 13px; pointer-events: none }
+#tipp strong { display: block; color: #efe3c8; font-size: 14px }
+#tipp p { color: var(--dim) }
+#tipp .rot, dialog .rot { color: #ff8a5c }
+
+#kreuz.ziel { width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #000a, 0 0 12px 3px #ff5a3a }
+#kreuz { display: none; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #efe3c8; box-shadow: 0 0 0 1px #000, 12px 0 0 -1px #efe3c8, -12px 0 0 -1px #efe3c8, 0 12px 0 -1px #efe3c8, 0 -12px 0 -1px #efe3c8; pointer-events: none }
+.ego #kreuz { display: block }
+.ego #leiste, .ego #schritte, .ego #truppe, .ego #zellen { display: none }
+.ego #meldungen { bottom: 52px }
+.drehen canvas { cursor: move }
+.ego #hilfe { bottom: 10px; padding: 0 }
+#lord { position: absolute; left: 10px; top: var(--kopf, 56px); padding: 12px 14px; display: grid; gap: 5px }
+#lord .leiste { width: 300px } #lord .kraft { height: 12px; width: 260px } #lord .kraft i { background: #5d9a45; transition: none } #lord .mana { height: 14px; width: 220px } #lord .mana span { line-height: 14px; font-size: 10px }
+#lord .trank { color: var(--dim) } #lord .trank.geht { color: #ffb45a }
+#gegner { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); padding: 8px 14px 10px; display: grid; gap: 5px; text-align: center } #gegner .leiste { width: min(460px, 40vw); height: 12px }
+#lord .mana i { background: #3c5fb4 } #lord .mana { background: #161b2c }
+#lord .exp { height: 5px } #lord .exp i { background: var(--gold) }
+#wunde { position: fixed; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 140px 30px #c01808; transition: opacity .35s }
+
+dialog { position: fixed; inset: 0; margin: auto; width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 26px 30px; border: 0; color: var(--text) }
+dialog.breit { width: min(920px, calc(100vw - 32px)) }
+.beute { display: grid; grid-template-columns: 290px 1fr; gap: 20px } .puppe { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start } .platz { display: grid; text-align: left; padding: 7px 9px; min-height: 54px; align-content: start; font-size: 13px } .platz small, .platz span { color: var(--dim) }
+.lager { max-height: 56vh; overflow-y: auto; padding-right: 8px } .lager h3 { margin-top: 0 } .lager .reihe { padding: 7px 0; border-top: 1px solid var(--edge) } .lager em { font-style: normal; font-size: 12px; margin-left: 8px; color: var(--dim) } .lager .besser { color: #7fc06a } .lager .schwaecher { color: #a08a7a }
+.guete0 { color: #e8e2d4 } .guete1 { color: #8aa6ff } .guete2 { color: #f0d24a }
+@media (max-width: 760px) { .beute { grid-template-columns: 1fr } }
+dialog::backdrop { background: #0009 }
+dialog.titel { width: min(420px, calc(100vw - 32px)) }
+dialog h1 { font-size: 40px; line-height: 1.1 } dialog h1 small { display: block; font-size: 17px; font-weight: 400; font-style: italic; margin-top: 6px; color: #b9a67e } dialog h2 { font-size: 24px; margin-bottom: 12px } dialog h3 { font-size: 17px; margin: 18px 0 8px }
+dialog p { margin: 6px 0 12px; color: var(--dim) }
+
+.knoepfe { display: grid; gap: 7px; margin-top: 14px }
+.sprachen { display: flex; justify-content: center; gap: 6px; margin-top: 14px } .sprachen button { min-width: 96px } .feld .sprachen { justify-content: stretch; margin: 0 } .feld .sprachen button { flex: 1; min-width: 0 }
+.reihe { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 6px 0 }
+.reihe > .weit { flex: 1; min-width: 160px }
+.reihe small { display: block; color: var(--dim) }
+.feld { display: grid; grid-template-columns: 1fr 230px; gap: 7px 14px; align-items: center }
+.feld input[type=range] { width: 100%; padding: 0; accent-color: var(--blood) }
+.feld button { width: 100% }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 12px 0 }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right }
+dialog pre { font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; color: var(--dim); user-select: text }
+
+#stats { position: fixed; left: 10px; top: 56px; z-index: 4; padding: 10px 12px; background: #0b090cee; border: 1px solid var(--edge); font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; max-width: 560px; pointer-events: none }
+#diagnose { position: fixed; left: 50%; top: 60px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; background: #0b090cee; border: 1px solid var(--gold) }
+#error { position: fixed; inset: auto 12px 12px; z-index: 9; padding: 12px; background: #5c1210; color: #fff; user-select: text }
+@media (max-width: 1460px) { #oben { flex-wrap: wrap; column-gap: 10px; font-size: 14px } #oben button { padding: 3px 7px } #oben .truppe { order: 8 } #oben .weit { order: 9; flex: 1 1 130px } #oben .leiste { width: auto; flex: 1 } }
+@media (max-width: 1180px) { #leiste { gap: 2px; padding: 7px } #leiste hr { margin: 0 } #leiste button { width: 44px } #oben { gap: 10px } #rechts { width: 172px } #hilfe { display: none } }
+@media (prefers-reduced-motion: reduce) { #leiste .tippen { animation: none; box-shadow: 0 0 0 2px var(--gold) } .not .leiste { animation: none; box-shadow: 0 0 0 1px #000, 0 0 0 3px #ff6a3a } }
+.knoepfe.drei { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
+@media (max-width: 1420px) { #leiste { gap: 3px } #leiste button { width: 46px } }
+@media (max-width: 1180px) { #leiste { gap: 2px; padding: 6px } #leiste button { width: 40px } }
+#gefallen { position: absolute; left: 0; right: 0; top: 50%; padding: 18px 0; transform: translateY(-50%); text-align: center; font-size: clamp(34px, 6vw, 78px); letter-spacing: .22em; text-indent: .22em; color: #a3231a; background: linear-gradient(90deg, #0000, #000c 25%, #000c 75%, #0000); opacity: 0; pointer-events: none }
+.gefallen #gefallen { opacity: 1; transition: opacity .9s .4s } .gefallen #kreuz, .gefallen #gegner { display: none }
+.leiste u { position: absolute; inset: 0 auto 0 0; background: #d8b23c; transition: width .35s .45s } .leiste i { z-index: 1 } .leiste span { z-index: 2 }
+.steine { gap: 14px } .stein1 { color: #b3a196 } .stein2 { color: #c391f0 } .stein3 { color: #72d98a } .stein4 { color: #ff7a80 } .stein5 { color: #ffe9b8 }
+.lager .platz { width: 100%; text-align: left; margin-bottom: 4px } .rot:empty { display: none }
+/* Feste Breiten, damit die Knöpfe nicht wandern, während die Zahlen laufen */
+#oben { font-variant-numeric: tabular-nums } #oben .zahl { min-width: 12ch } #oben .kopf { min-width: 2ch } #oben .breit { min-width: 114px }
+
+details { margin: 8px 0 } summary { cursor: pointer; color: var(--gold) }
+/* Schmale Fenster: Werkzeuge in mehreren Reihen statt über den Rand hinaus */
+@media (max-width: 1279px) { #leiste { flex-wrap: wrap; justify-content: center; width: max-content; max-width: min(620px, calc(100vw - 16px)) } #leiste hr { display: none } #leiste button { width: 42px; height: 54px } }
+@media (max-height: 560px) { #leiste button { height: 40px } #leiste button small { display: none } }
+#rechts { max-height: calc(100vh - var(--kopf, 56px) - var(--fuss, 100px)); overflow-y: auto; align-content: start }
+
+#zellen button, #truppe button { padding: 3px 7px; font-size: 13px; text-align: left; background: none; border-color: #0000; color: var(--dim) } #zellen button:hover, #truppe button:hover { background: #2a2226; border-color: var(--edge) }
+#zellen button { display: grid } #zellen button b { color: var(--text) } #zellen small { color: var(--dim) }
+#truppe button { padding: 1px 4px } #truppe em { font-style: normal; color: var(--gold); margin-left: 6px } #truppe .schlecht em { color: inherit }
+/* Steckbrief und angeheftete Erklärungen */
+#akte { position: absolute; left: 10px; top: var(--kopf, 56px); width: 292px; max-height: calc(100vh - var(--kopf, 56px) - var(--fuss, 100px)); overflow-y: auto; padding: 14px 16px; display: grid; gap: 7px; align-content: start; font-size: 13px }
+#akte h3 { display: flex; justify-content: space-between; gap: 8px; font-size: 19px; line-height: 1.2 } #akte h4 { margin-top: 5px; font-size: 13px; color: var(--gold) } #akte .zu { padding: 0 8px; align-self: start; font-size: 16px } #akte .art { margin-top: -5px; color: var(--dim) } #akte .leise { color: var(--dim) } #akte .rot { color: #ff8a5c }
+#akte .leiste { width: 100%; height: 14px } #akte .leiste span { line-height: 14px } #akte .werte { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; align-items: center; color: var(--dim) } #akte .werte .leiste { height: 12px } #akte .werte .leiste span { font-size: 10px; line-height: 12px } #akte .gut i { background: #5d8a45 } #akte .exp i { background: #9a7a30 } #akte .schlimm i { background: #a8441f }
+#akte .wunsch { display: grid; gap: 2px; padding: 8px 10px; background: #2c2415; box-shadow: inset 0 0 0 1px #7a5c22 } #akte .wunsch small { color: var(--dim) }
+#akte .band { display: grid; text-align: left; padding: 4px 9px; border-left: 3px solid #5d8a45 } #akte .band.feind { border-left-color: #b8392a } #akte .band small { color: var(--dim) }
+#hud:has(#akte:not([hidden])) #schritte { display: none }
+#griff { position: absolute; left: 50%; bottom: calc(var(--fuss, 100px) + 22px); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px 8px; max-width: min(860px, 60vw); padding: 7px 12px; font-size: 13px; pointer-events: none } #griff b { color: var(--gold) } #griff span { padding: 1px 7px; box-shadow: inset 0 0 0 1px var(--edge); color: var(--dim) } #griff .zuerst { color: var(--text); box-shadow: inset 0 0 0 1px var(--gold) }
+
+.ego #griff, .ego #akte { display: none }
+#gegner > div:first-child { display: flex; justify-content: space-between; gap: 20px } #gegner .schaden { font-weight: 700; color: #ffd98a; font-variant-numeric: tabular-nums }
+.last0 { color: #7fc06a !important } .last2 { color: #ff8a5c !important }
+/* Todesstoß: Kinobalken, Anzeige weg */
+body::before, body::after { content: ''; position: fixed; left: 0; right: 0; height: 0; background: #000; z-index: 3; pointer-events: none; transition: height .35s } body::before { top: 0 } body::after { bottom: 0 }
+.szene::before, .szene::after { height: 11vh } #hud { transition: opacity .25s } .szene #hud, .szene #wunde { opacity: 0 !important }
+#spritzer { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; z-index: 2; image-rendering: pixelated } #spritzer.weg { animation: ablaufen 2.6s linear } @keyframes ablaufen { 0% { opacity: .95 } 45% { opacity: .8 } 100% { opacity: 0; transform: translateY(2.5%) } }
+#sieg { position: fixed; left: 0; right: 0; top: 50%; z-index: 4; padding: 16px 0 20px; transform: translateY(-50%); display: grid; gap: 4px; text-align: center; opacity: 0; pointer-events: none; background: linear-gradient(90deg, #0000, #000c 25%, #000c 75%, #0000) } #sieg b { font: 600 clamp(30px, 5vw, 66px)/1.1 "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: .16em; text-indent: .16em; color: #dcae4c; text-shadow: 0 0 26px #a8661a } #sieg span { color: #cbb58c; letter-spacing: .08em }
+.sieg #sieg { animation: sieg 3.5s ease-out } @keyframes sieg { 0% { opacity: 0 } 16% { opacity: 1 } 78% { opacity: 1 } 100% { opacity: 0 } } .sieg #sieg b { animation: weiten 3.5s ease-out } @keyframes weiten { from { letter-spacing: .06em } to { letter-spacing: .22em } }
+.szene #bild { filter: saturate(1.15) }
+@media (prefers-reduced-motion: reduce) { #spritzer.weg { animation: none } .sieg #sieg b { animation: none } }
+
+/* Auswahl der Fallen über der Leiste */
+#leiste .fallen { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: grid; grid-template-columns: repeat(6, 104px); gap: 6px; padding: 10px; background: var(--iron); box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 0 3px var(--iron), inset 0 0 0 4px var(--edge2), 0 8px 24px #000a }
+#leiste .fallen[hidden] { display: none } #leiste .fallen button { width: 104px; height: 80px } #leiste .fallen button span { font-size: 12px; line-height: 1.15; text-align: center }
+#leiste button.offen { box-shadow: inset 0 0 0 2px #d0654e }
+.element1 { color: #ff9a4a } .element2 { color: #8fd6ff } .element3 { color: #d9ccff }
+@media (max-width: 1279px) { #leiste .fallen button { width: 88px; height: 78px } #leiste .fallen button span { font-size: 11px; letter-spacing: -.02em } #leiste .fallen { grid-template-columns: repeat(6, 88px) } }
+@media (max-width: 560px) { #leiste .fallen { grid-template-columns: repeat(3, 88px) } }
+/* Todesstoß: nichts lässt sich anklicken, bis die Szene vorbei ist */
+.szene #hud, .szene #hud * { pointer-events: none !important } .szene #view { cursor: none !important } .szene #tipp { display: none }
+
+#oben .greif { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px 1px 4px; margin-right: 6px } #oben .greif .zahl { position: absolute; right: -6px; top: -6px; min-width: 15px; padding: 0 3px; font: 700 11px/15px system-ui, sans-serif; text-align: center; color: #1a1210; background: #c9b489; border-radius: 8px }
+#akte .rausch { color: #9fcf6a } #akte .leiste.rauch i { background: #5f8f3a }
+#oben .not2 { color: #ff9a6e }
+
+/* Minimap */
+#karte { width: 208px; height: 208px; justify-self: center; border-radius: 50%; cursor: pointer; display: block }
+/* Kopfleiste aus Symbolen */
+#oben .werte { gap: 14px } #oben .wert { display: inline-flex; align-items: center; gap: 4px } #oben .wert[hidden] { display: none } #oben .sym { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 34px; height: 32px; padding: 2px 6px } #oben .sym b { font-size: 13px } #oben .leise { opacity: .72; border-color: transparent; background: none } #oben .leise:hover { opacity: 1 }
+/* Mauszeiger liegt als Bild vor, siehe zeiger in texturen.js */
+/* Auftritte */
+#kino { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .5s } .kino #kino { opacity: 1 }
+#kino::before, #kino::after { content: ''; position: absolute; left: 0; right: 0; height: 9vh; background: #000 } #kino::before { top: 0 } #kino::after { bottom: 0 }
+#kino .name { position: absolute; left: 7vw; bottom: 14vh; max-width: 60vw; text-shadow: 0 2px 6px #000; transition: opacity .8s } #kino .name.weg { opacity: 0 } #kino .name small { display: block; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold) } #kino .name b { display: block; font: 600 clamp(26px, 4.4vw, 54px)/1.1 "Palatino Linotype", Palatino, Georgia, serif; color: #f2e6cc } #kino .name span { font-size: 17px }
+#kino .halten { position: absolute; right: 5vw; bottom: 2.1vh; z-index: 1; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #cfc3ae } #kino .ring { --p: 0; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(#0b090b 56%, transparent 58%), conic-gradient(var(--gold) calc(var(--p) * 1turn), #3a3134 0) }
+.kino #hud { opacity: 0; transition: opacity .4s } .kino #hud, .kino #hud * { pointer-events: none !important } .kino #view { cursor: none !important } .kino #tipp { display: none }
+/* Statistik */
+dialog.chronik { width: min(980px, 94vw); max-height: 90vh; overflow-y: auto } .chronik .spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 4px 26px } .chronik h3 { margin: 10px 0 4px; font-size: 17px } .chronik dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0 } .chronik dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums } .chronik .bestenliste { width: 100%; border-collapse: collapse; font-size: 14px } .chronik .bestenliste td, .chronik .bestenliste th { padding: 3px 8px; text-align: left; border-bottom: 1px solid var(--edge2) } .chronik .bestenliste .z { text-align: right } .chronik .bestenliste .hier { color: var(--gold) }
+@media (max-height: 760px) { #karte { width: 150px; height: 150px } }
+
+#oben .weit .leiste { flex: 1; min-width: 90px; width: auto }

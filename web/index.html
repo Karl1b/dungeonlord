@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Dungeon Lord</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<canvas id="bild"></canvas>
+<div id="view"></div>
+<div id="notbild" hidden role="status"></div>
+<div id="kino" hidden></div>
+<div id="wunde"></div>
+<div id="hud" hidden>
+  <header id="oben"></header>
+  <aside id="rechts"><div id="dreh"></div><div id="warnung"></div><div id="ruf"></div><div id="zellen"></div><div id="truppe"></div></aside>
+  <section id="schritte" hidden></section>
+  <ol id="meldungen" aria-live="polite"></ol>
+  <aside id="akte" hidden></aside>
+  <div id="griff" hidden></div>
+  <p id="hilfe"></p>
+  <nav id="leiste"></nav>
+  <section id="lord" hidden></section>
+  <section id="gegner" hidden></section>
+  <i id="kreuz"></i>
+  <div id="gefallen"></div>
+</div>
+<canvas id="spritzer"></canvas>
+<div id="sieg"></div>
+<div id="tipp" hidden></div>
+<pre id="stats" hidden></pre>
+<p id="diagnose" hidden></p>
+<dialog id="fenster"></dialog>
+<p id="error" hidden role="alert"></p>
+<script type="module" src="main.js"></script>
+</html>
